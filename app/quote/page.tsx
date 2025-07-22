@@ -29,8 +29,8 @@ export default function Quote() {
   const [submitStatus, setSubmitStatus] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value, type, checked } = e.target;
-    
+    const { name, value, type } = e.target;
+    const checked = (e.target as HTMLInputElement).checked;
     if (name.startsWith('requirements.')) {
       const reqName = name.split('.')[1];
       setFormData({
